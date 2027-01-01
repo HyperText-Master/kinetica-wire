@@ -1,42 +1,4 @@
-I've fixed all the glitches you reported and rebuilt the 3D dice and game animations from scratch.
 
-### Summary of Fixes & Upgrades
-
-1. **Proper 3D Dice Engine (Canvas Physics)**
-   - Replaced the hollow, gap-ridden CSS cubes and flat 2D hexagon D20 with a true retina `<canvas>` 3D renderer.
-   - **D6 / 2D6**: Closed **26-face chamfered solid cube** (6 beveled faces, 12 edge chamfers, 8 corner bevels) with zero see-through holes, directional + rim + specular lighting, drilled perspective pips (red `1`, cobalt `6`), opposite faces summing to 7, dual Ivory & Bauhaus Gold cubes for `2D6`, quaternion tumble/slerp settle, real multi-bounce gravity physics, dynamic ground contact shadow, and bounce-synced rattle audio + shockwave sparks.
-   - **D20**: True **20-face 3D icosahedron** with real planar face shading, metallic bevel strokes, and perspective-projected bold numbers that smoothly land upright facing the camera.
-   - Added a **ROLL AGAIN** button directly inside the FX stage (plus click-the-dice to re-roll).
-
-2. **Proper Game Animations**
-   - **BAU-TAC**: Drafting-pen SVG stroke draw-in for `X`/`O`, cell impact ripple, pulsing dashed warning ring on the oldest Vanish-Twist piece + dissolve shrink-out when replaced, animated SVG winning beam slashing across the 3 winning tiles, and confetti on win.
-   - **REACT-DASH**: Tension pulse rings while holding, explosive radial flash burst on `TAP NOW!`, red shake/hazard stripes on false start, **Spacebar** trigger support, reaction speed tier labels, and a host **END ROUND** button.
-   - **RPS-DUEL**: Live dual-hand arena with a **3-beat pump countdown (`ROCK → PAPER → SCISSORS → SHOOT!`)**, clash lunge vs knockback/tilt reveal, and locked shield shimmer while waiting for the opponent.
-   - **3D Coin & Wheel**: Upgraded the coin with 14 milled metallic edge discs + sweeping specular glint + dynamic shadow, and added brass rim pegs to the spin wheel.
-
-3. **Fixed Chat Jumping Back Up When Typing**
-   - Removed `content-visibility: auto; contain-intrinsic-size: 56px;` from `.msg-row`, which caused Chromium to collapse offscreen rows and clamp `scrollTop` upward whenever DOM or composer height changed.
-   - Replaced full `msgStream.innerHTML` wipes with **incremental per-row DOM reconciliation** (`syncMessageStream`) — typing, reactions, read receipts, and incoming messages no longer destroy the stream, reset scroll, or restart GIFs.
-   - Added signature checks so unrelated Firebase updates (`readReceipts`, `games`, `presence`) don't trigger pointless re-renders.
-   - Batched initial Firebase `onChildAdded` history loads and prevented old history from spamming unread counts or audio chimes.
-   - Locked `.typing-strip` height (`22px` opacity fade) so typing indicators never cause layout jumps, throttled typing writes to Firebase, and fixed `resizeComposer()` to preserve bottom scroll anchoring.
-
-4. **Fixed Side Panel Jitter**
-   - Replaced full `#roomList.innerHTML` re-renders with **in-place card patching**, removed `roomSlideIn` replaying on every update (now runs once for genuinely new rooms only), fixed the `.active` transform conflict, fixed `updateTypingPreviewOnly()` calling `renderRoomList()`, and added `scrollbar-gutter: stable; overflow-anchor: none;`.
-
-5. **Fixed Broken Message Hover Action Card**
-   - Fixed the backwards horizontal anchoring (`in` now anchors `left: 0`, `out` now anchors `right: 0` so bars expand toward open center space instead of flying off-screen).
-   - Set `width: max-content; flex-wrap: nowrap; white-space: nowrap;` on `.msg-actions` so short messages like `"hi"` or `"ok"` never crush the bar.
-   - Removed paint containment clipping, raised `.msg-row:hover { z-index: 40; }`, moved the bar cleanly above the sender name/bubble with an invisible hover bridge (`::before`) to stop flicker, and added automatic downward flip (`.actions-below`) when a message is near the top edge of the scroll viewport.
-
-6. **Other Cleanup**
-   - Fixed programmatic scroll accidentally closing the right-click context menu.
-   - Stopped stray animation frames when closing the 3D FX overlay.
-   - Signature-guarded inspector re-renders on presence heartbeats.
-
----
-
-```html
 <!DOCTYPE html>
 <html lang="en" data-palette="bauhaus">
 <head>
